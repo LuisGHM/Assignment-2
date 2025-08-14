@@ -4,125 +4,125 @@
 [![Python](https://img.shields.io/badge/Python-3.x-green)](https://www.python.org/)
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Latest-orange)](https://scikit-learn.org/)
 
-Solução para a competição [Titanic - Machine Learning from Disaster](https://www.kaggle.com/c/titanic) do Kaggle, uma das competições mais populares para iniciantes em Data Science e Machine Learning.
+Solution for Kaggle's [Titanic - Machine Learning from Disaster](https://www.kaggle.com/c/titanic) competition, one of the most popular beginner competitions in Data Science and Machine Learning.
 
-## 📋 Sobre o Projeto
+## 📋 About the Project
 
-O desafio consiste em prever se um passageiro do Titanic sobreviveu ou não com base em características como idade, sexo, classe do bilhete, família a bordo, etc. É um problema clássico de **classificação binária**.
+The challenge is to predict whether a Titanic passenger survived based on features like age, gender, ticket class, family aboard, etc. It's a classic **binary classification** problem.
 
-### 🎯 Objetivo
-Construir um modelo de machine learning capaz de prever a sobrevivência dos passageiros com base nas características disponíveis.
+### 🎯 Objective
+Build a machine learning model capable of predicting passenger survival based on available features.
 
 ## 📊 Dataset
 
-O dataset contém informações sobre passageiros do Titanic:
+The dataset contains information about Titanic passengers:
 
-- **train.csv**: Dados de treino (891 passageiros)
-- **test.csv**: Dados de teste (418 passageiros)
-- **gender_submission.csv**: Exemplo de submissão
+- **train.csv**: Training data (891 passengers)
+- **test.csv**: Test data (418 passengers)
+- **gender_submission.csv**: Sample submission
 
-### 🔍 Features Principais
-- `Pclass`: Classe do bilhete (1ª, 2ª, 3ª)
-- `Sex`: Gênero do passageiro
-- `Age`: Idade
-- `SibSp`: Número de irmãos/cônjuges a bordo
-- `Parch`: Número de pais/filhos a bordo
-- `Fare`: Preço da passagem
-- `Embarked`: Porto de embarque (C, Q, S)
-- `Cabin`: Número da cabine
+### 🔍 Main Features
+- `Pclass`: Ticket class (1st, 2nd, 3rd)
+- `Sex`: Passenger gender
+- `Age`: Age
+- `SibSp`: Number of siblings/spouses aboard
+- `Parch`: Number of parents/children aboard
+- `Fare`: Ticket fare
+- `Embarked`: Port of embarkation (C, Q, S)
+- `Cabin`: Cabin number
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Technologies Used
 
 - **Python 3.x**
-- **Pandas**: Manipulação e análise de dados
+- **Pandas**: Data manipulation and analysis
 - **Scikit-learn**: Machine learning
   - `LogisticRegression`
   - `SVC` (Support Vector Machine)
   - `ColumnTransformer`, `Pipeline`
   - `OneHotEncoder`, `StandardScaler`
-- **Jupyter Notebook**: Desenvolvimento interativo
+- **Jupyter Notebook**: Interactive development
 
-## 📁 Estrutura do Projeto
+## 📁 Project Structure
 
 ```
 titanic-kaggle/
 │
-├── main.ipynb                          # Notebook principal
-├── titanic/                            # Pasta com dados
+├── main.ipynb                          # Main notebook
+├── titanic/                            # Data folder
 │   ├── train.csv
 │   ├── test.csv
 │   └── gender_submission.csv
-├── submission_svm_baseline.csv         # Arquivo de submissão gerado
+├── submission_svm_baseline.csv         # Generated submission file
 └── README.md
 ```
 
-## 🔄 Pipeline de Machine Learning
+## 🔄 Machine Learning Pipeline
 
-### 1. **Análise Exploratória**
-- Verificação da estrutura dos dados
-- Identificação de valores missing
-- Análise de tipos de dados
+### 1. **Exploratory Data Analysis**
+- Data structure verification
+- Missing values identification
+- Data types analysis
 
-### 2. **Pré-processamento**
-- **Feature Engineering**: Criação da variável `has_cabin` (binária)
-- **Tratamento de Missing Values**:
-  - `Age`: Preenchido com mediana
-  - `Embarked`: Preenchido com moda
-  - `Fare`: Preenchido com mediana
-- **Remoção**: Coluna `Cabin` original removida
+### 2. **Preprocessing**
+- **Feature Engineering**: Created `has_cabin` binary variable
+- **Missing Values Treatment**:
+  - `Age`: Filled with median
+  - `Embarked`: Filled with mode
+  - `Fare`: Filled with median
+- **Removal**: Original `Cabin` column removed
 
-### 3. **Preparação dos Dados**
-- **Features Categóricas**: `Sex`, `Embarked`
-- **Features Numéricas**: `Pclass`, `Age`, `SibSp`, `Parch`, `Fare`, `has_cabin`
-- **Encoding**: OneHotEncoder para categóricas
-- **Scaling**: StandardScaler para numéricas
+### 3. **Data Preparation**
+- **Categorical Features**: `Sex`, `Embarked`
+- **Numerical Features**: `Pclass`, `Age`, `SibSp`, `Parch`, `Fare`, `has_cabin`
+- **Encoding**: OneHotEncoder for categorical
+- **Scaling**: StandardScaler for numerical
 
-### 4. **Modelos Implementados**
+### 4. **Implemented Models**
 
 #### 🎯 Logistic Regression
-- **Acurácia no conjunto de validação**: ~81%
-- Modelo baseline simples e interpretável
+- **Validation Set Accuracy**: ~81%
+- Simple and interpretable baseline model
 
 #### 🎯 Support Vector Machine (SVM)
 - **Kernel**: RBF
-- **Parâmetros**: C=1.0, gamma='scale'
-- Modelo utilizado para submissão final
+- **Parameters**: C=1.0, gamma='scale'
+- Model used for final submission
 
-## 📈 Resultados
+## 📈 Results
 
-| Modelo | Acurácia (Validação Local) | Score Kaggle |
-|--------|---------------------------|--------------|
+| Model | Local Validation Accuracy | Kaggle Score |
+|-------|---------------------------|--------------|
 | Logistic Regression | ~81.0% | - |
 | SVM (RBF) | - | **0.78229** |
 
-### 📊 Performance no Kaggle
-- **Score Público**: 0.78229
-- **Posição**: Top ~30-40% (aproximadamente)
-- **Baseline sólida** para futuras melhorias
+### 📊 Kaggle Performance
+- **Public Score**: 0.78229
+- **Position**: Top ~30-40% (approximately)
+- **Solid baseline** for future improvements
 
-## 🚀 Como Executar
+## 🚀 How to Run
 
-1. **Clone o repositório**:
+1. **Clone the repository**:
 ```bash
-git clone https://github.com/seu-usuario/titanic-kaggle.git
+git clone https://github.com/your-username/titanic-kaggle.git
 cd titanic-kaggle
 ```
 
-2. **Instale as dependências**:
+2. **Install dependencies**:
 ```bash
 pip install pandas scikit-learn jupyter
 ```
 
-3. **Execute o notebook**:
+3. **Run the notebook**:
 ```bash
 jupyter notebook main.ipynb
 ```
 
-4. **Baixe os dados do Kaggle** e coloque na pasta `titanic/`
+4. **Download Kaggle data** and place in `titanic/` folder
 
-## 📤 Submissão
+## 📤 Submission
 
-O arquivo `submission_svm_baseline.csv` contém as predições no formato requerido pelo Kaggle:
+The `submission_svm_baseline.csv` file contains predictions in Kaggle's required format:
 ```csv
 PassengerId,Survived
 892,0
@@ -131,44 +131,44 @@ PassengerId,Survived
 ...
 ```
 
-## 🎓 Aprendizados
+## 🎓 Learnings
 
-Este projeto demonstra:
-- **Análise exploratória** de dados estruturados
-- **Feature engineering** básica
-- **Pipelines de ML** com scikit-learn
-- **Tratamento de dados missing**
-- **Comparação de modelos** diferentes
-- **Preparação para competições** do Kaggle
+This project demonstrates:
+- **Exploratory data analysis** of structured data
+- Basic **feature engineering**
+- **ML pipelines** with scikit-learn
+- **Missing data treatment**
+- **Model comparison**
+- **Competition preparation** for Kaggle
 
-### 💡 Insights Importantes
-- **Diferença Validação vs Kaggle**: Score local (~81%) vs Kaggle (78.2%) - comum devido a diferenças na distribuição dos dados
-- **Overfitting vs Underfitting**: Importante equilibrar complexidade do modelo
-- **Feature Engineering**: Criar `has_cabin` mostrou-se uma feature útil
+### 💡 Key Insights
+- **Validation vs Kaggle Gap**: Local score (~81%) vs Kaggle (78.2%) - common due to data distribution differences
+- **Overfitting vs Underfitting**: Important to balance model complexity
+- **Feature Engineering**: Creating `has_cabin` proved to be a useful feature
 
-## 🔮 Próximos Passos
+## 🔮 Next Steps
 
-**Para melhorar o score atual (0.78229):**
-- [ ] **Feature Engineering Avançada**: 
-  - Extrair título do nome (Mr, Mrs, Miss, etc.)
-  - Criar feature família total (`SibSp + Parch`)
-  - Binning da idade em grupos
-- [ ] **Modelos mais sofisticados**: Random Forest, XGBoost, LightGBM
+**To improve current score (0.78229):**
+- [ ] **Advanced Feature Engineering**: 
+  - Extract title from name (Mr, Mrs, Miss, etc.)
+  - Create total family feature (`SibSp + Parch`)
+  - Age binning into groups
+- [ ] **More sophisticated models**: Random Forest, XGBoost, LightGBM
 - [ ] **Ensemble Methods**: Voting, Stacking
 - [ ] **Hyperparameter Tuning**: GridSearch/RandomSearch
-- [ ] **Validação Cruzada Estratificada**: Para melhor estimativa de performance
-- [ ] **Análise de Feature Importance**: Identificar variáveis mais preditivas
+- [ ] **Stratified Cross-Validation**: Better performance estimation
+- [ ] **Feature Importance Analysis**: Identify most predictive variables
 
-**Meta**: Atingir score >0.80 (Top 20%)
+**Goal**: Achieve score >0.80 (Top 20%)
 
-## 📚 Referências
+## 📚 References
 
-- [Competição Titanic no Kaggle](https://www.kaggle.com/c/titanic)
-- [Documentação Scikit-learn](https://scikit-learn.org/)
-- [Documentação Pandas](https://pandas.pydata.org/)
+- [Titanic Competition on Kaggle](https://www.kaggle.com/c/titanic)
+- [Scikit-learn Documentation](https://scikit-learn.org/)
+- [Pandas Documentation](https://pandas.pydata.org/)
 
 ---
 
-**⭐ Se este projeto foi útil, considere dar uma estrela!**
+**⭐ If this project was helpful, consider giving it a star!**
 
-**🤝 Contribuições são bem-vindas!** Sinta-se à vontade para abrir issues ou pull requests.
+**🤝 Contributions are welcome!** Feel free to open issues or pull requests.
